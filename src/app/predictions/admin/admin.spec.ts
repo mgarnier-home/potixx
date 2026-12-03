@@ -13,6 +13,7 @@ const prediction = (id: string, name: string): Prediction => ({
   heightCm: 50,
   weightKg: 3.4,
   eyeColor: "blue",
+  moreHairThanDad: "yes",
   firstName: "Zoé",
   createdAt: "2026-11-14T10:00:00Z",
 });
@@ -65,11 +66,17 @@ describe("Admin", () => {
     expect(text).toContain("Mamie");
     expect(text).toContain("Fille");
     expect(text).toContain("Bleus");
+    expect(text).toContain("Oui");
     expect(text).toContain("3,4 kg");
     expect(text).toContain("12/04");
     expect(text).not.toContain("12/04/2027");
     expect(text).toContain("14/11/2026");
     expect(byTestId("admin-password")).toBeNull();
+  });
+
+  it("affiche un tiret pour un pronostic envoyé avant la question sur les cheveux", async () => {
+    await loginWith([{ ...prediction("1", "Mamie"), moreHairThanDad: "" }]);
+    expect(rows()[0].textContent).toContain("—");
   });
 
   it("signale un mauvais mot de passe et garde le champ", async () => {

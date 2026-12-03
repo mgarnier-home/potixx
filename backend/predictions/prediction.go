@@ -25,6 +25,7 @@ const (
 var (
 	sexes     = map[string]bool{"girl": true, "boy": true}
 	eyeColors = map[string]bool{"blue": true, "green": true, "brown": true, "grey": true, "hazel": true}
+	yesNo     = map[string]bool{"yes": true, "no": true}
 )
 
 // Input est ce que le visiteur saisit.
@@ -35,7 +36,10 @@ type Input struct {
 	HeightCm  float64 `json:"heightCm"`
 	WeightKg  float64 `json:"weightKg"`
 	EyeColor  string  `json:"eyeColor"`
-	FirstName string  `json:"firstName"`
+	// MoreHairThanDad : le bébé aura-t-il plus de cheveux que son père à la naissance (yes/no) ;
+	// vide dans les pronostics enregistrés avant la 0.3.0.
+	MoreHairThanDad string `json:"moreHairThanDad"`
+	FirstName       string `json:"firstName"`
 }
 
 // Prediction est un pronostic enregistré.
@@ -67,6 +71,8 @@ func (in Input) Validate() error {
 		return invalid("Le poids doit être compris entre %d et %d kg, avec au plus une décimale.", minWeightKg, maxWeightKg)
 	case !eyeColors[in.EyeColor]:
 		return ValidationError("Choisissez une couleur d'yeux.")
+	case !yesNo[in.MoreHairThanDad]:
+		return ValidationError("Dites si le bébé aura plus de cheveux que son papa.")
 	case !validText(in.FirstName, maxFirstNameLength):
 		return invalid("Le prénom doit faire entre 1 et %d caractères.", maxFirstNameLength)
 	}

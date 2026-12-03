@@ -10,6 +10,7 @@ const saved = {
   heightCm: 50,
   weightKg: 3.4,
   eyeColor: "hazel",
+  moreHairThanDad: "no",
   firstName: "Zoé",
   createdAt: "2026-11-14T10:00:00Z",
 };
@@ -22,6 +23,7 @@ async function fillPrediction(page: Page): Promise<void> {
   await page.getByTestId("prediction-height").fill("50");
   await page.getByTestId("prediction-weight").fill("3.4");
   await page.getByTestId("prediction-eye-hazel").check();
+  await page.getByTestId("prediction-hair-no").check();
   await page.getByTestId("prediction-first-name").fill("Zoé");
 }
 
@@ -55,6 +57,7 @@ test("sends a prediction and thanks the visitor", async ({ page }) => {
     heightCm: 50,
     weightKg: 3.4,
     eyeColor: "hazel",
+    moreHairThanDad: "no",
     firstName: "Zoé",
   });
 });

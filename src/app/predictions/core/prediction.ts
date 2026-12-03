@@ -1,7 +1,8 @@
-import { BIRTH_YEAR, EYE_COLORS, PREDICTION_LIMITS, SEXES } from "../prediction-content";
+import { BIRTH_YEAR, EYE_COLORS, PREDICTION_LIMITS, SEXES, YES_NO } from "../prediction-content";
 
 export type Sex = "girl" | "boy";
 export type EyeColor = "blue" | "green" | "brown" | "grey" | "hazel";
+export type YesNo = "yes" | "no";
 
 /** Pronostic tel qu'envoyé au serveur. La date reste une chaîne AAAA-MM-JJ (pas de fuseau). */
 export interface PredictionInput {
@@ -11,11 +12,15 @@ export interface PredictionInput {
   heightCm: number;
   weightKg: number;
   eyeColor: EyeColor;
+  /** Plus de cheveux que son papa à la naissance. */
+  moreHairThanDad: YesNo;
   firstName: string;
 }
 
 /** Pronostic enregistré, renvoyé par le serveur. */
-export interface Prediction extends PredictionInput {
+export interface Prediction extends Omit<PredictionInput, "moreHairThanDad"> {
+  /** Vide pour les pronostics enregistrés avant la question sur les cheveux. */
+  moreHairThanDad: YesNo | "";
   id: string;
   createdAt: string;
 }
@@ -28,6 +33,7 @@ export interface PredictionFormValue {
   heightCm: number | null;
   weightKg: number | null;
   eyeColor: string;
+  moreHairThanDad: string;
   firstName: string;
 }
 
@@ -64,6 +70,10 @@ export function validatePrediction(value: PredictionFormValue): PredictionErrors
   set(
     "eyeColor",
     EYE_COLORS.some((c) => c.value === value.eyeColor) ? null : "Choisissez une couleur.",
+  );
+  set(
+    "moreHairThanDad",
+    YES_NO.some((a) => a.value === value.moreHairThanDad) ? null : "Choisissez oui ou non.",
   );
   set("firstName", textError(value.firstName, limits.firstNameMaxLength));
   return errors;

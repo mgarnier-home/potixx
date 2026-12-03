@@ -55,6 +55,7 @@ describe("PredictionForm", () => {
     type("prediction-height", "50");
     type("prediction-weight", "3.4");
     byTestId<HTMLInputElement>("prediction-eye-blue")!.click();
+    byTestId<HTMLInputElement>("prediction-hair-yes")!.click();
     type("prediction-first-name", "Zoé");
   }
 
@@ -66,7 +67,16 @@ describe("PredictionForm", () => {
   it("n'envoie rien et signale chaque champ quand le formulaire est vide", async () => {
     await submit();
     http.expectNone("/api/predictions");
-    for (const field of ["name", "sex", "birth-date", "height", "weight", "eye", "first-name"]) {
+    for (const field of [
+      "name",
+      "sex",
+      "birth-date",
+      "height",
+      "weight",
+      "eye",
+      "hair",
+      "first-name",
+    ]) {
       expect(byTestId(`prediction-${field}-error`)?.textContent?.trim()).toBeTruthy();
     }
   });
@@ -82,6 +92,7 @@ describe("PredictionForm", () => {
       heightCm: 50,
       weightKg: 3.4,
       eyeColor: "blue",
+      moreHairThanDad: "yes",
       firstName: "Zoé",
     });
     expect(byTestId<HTMLButtonElement>("prediction-submit")!.disabled).toBe(true);

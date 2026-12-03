@@ -7,13 +7,14 @@ import (
 
 func validInput() Input {
 	return Input{
-		Name:      "Mamie",
-		Sex:       "girl",
-		BirthDate: "2027-04-12",
-		HeightCm:  50,
-		WeightKg:  3.4,
-		EyeColor:  "blue",
-		FirstName: "Zoé",
+		Name:            "Mamie",
+		Sex:             "girl",
+		BirthDate:       "2027-04-12",
+		HeightCm:        50,
+		WeightKg:        3.4,
+		EyeColor:        "blue",
+		MoreHairThanDad: "yes",
+		FirstName:       "Zoé",
 	}
 }
 
@@ -56,6 +57,9 @@ func TestValidate(t *testing.T) {
 		{"yeux marron", func(in *Input) { in.EyeColor = "brown" }, false},
 		{"yeux gris", func(in *Input) { in.EyeColor = "grey" }, false},
 		{"yeux noisette", func(in *Input) { in.EyeColor = "hazel" }, false},
+		{"cheveux vide", func(in *Input) { in.MoreHairThanDad = "" }, true},
+		{"cheveux inconnu", func(in *Input) { in.MoreHairThanDad = "maybe" }, true},
+		{"moins de cheveux", func(in *Input) { in.MoreHairThanDad = "no" }, false},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
