@@ -1,4 +1,4 @@
-import type { EyeColor, Sex } from "./core/prediction";
+import type { EyeColor, Sex, YesNo } from "./core/prediction";
 
 /**
  * Contenu éditable de l'onglet Pronostics. Les bornes sont dupliquées côté serveur
@@ -37,4 +37,9 @@ export const EYE_COLORS: readonly { value: EyeColor; label: string }[] = [
   { value: "brown", label: "Marron" },
   { value: "grey", label: "Gris" },
   { value: "hazel", label: "Noisette" },
+];
+
+export const YES_NO: readonly { value: YesNo; label: string }[] = [
+  { value: "yes", label: "Oui" },
+  { value: "no", label: "Non" },
 ];

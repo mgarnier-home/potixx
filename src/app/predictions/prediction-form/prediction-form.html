@@ -145,6 +145,24 @@
         <p class="error" data-testid="prediction-eye-error">{{ errors().eyeColor }}</p>
       </fieldset>
 
+      <fieldset class="field" [attr.aria-invalid]="!!errors().moreHairThanDad">
+        <legend class="label">Plus de cheveux que son papa à la naissance&nbsp;?</legend>
+        <div class="choices">
+          @for (answer of yesNo; track answer.value) {
+            <label class="choice">
+              <input
+                type="radio"
+                formControlName="moreHairThanDad"
+                [value]="answer.value"
+                [attr.data-testid]="'prediction-hair-' + answer.value"
+              />
+              <span>{{ answer.label }}</span>
+            </label>
+          }
+        </div>
+        <p class="error" data-testid="prediction-hair-error">{{ errors().moreHairThanDad }}</p>
+      </fieldset>
+
       <div class="field">
         <label class="label" for="prediction-first-name">Prénom du bébé</label>
         <input

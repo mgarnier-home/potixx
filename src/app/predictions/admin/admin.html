@@ -19,6 +19,7 @@
               <th scope="col">Taille</th>
               <th scope="col">Poids</th>
               <th scope="col">Yeux</th>
+              <th scope="col">Cheveux &gt; papa</th>
               <th scope="col">Prénom</th>
               <th scope="col">Envoyé le</th>
               <th scope="col"><span class="visually-hidden">Actions</span></th>
@@ -33,6 +34,7 @@
                 <td>{{ number(p.heightCm) }} cm</td>
                 <td>{{ number(p.weightKg) }} kg</td>
                 <td>{{ eyeLabel(p.eyeColor) }}</td>
+                <td>{{ hairLabel(p.moreHairThanDad) }}</td>
                 <td>{{ p.firstName }}</td>
                 <td>{{ sentAt(p.createdAt) }}</td>
                 <td>
@@ -48,7 +50,7 @@
               </tr>
             } @empty {
               <tr>
-                <td colspan="9" class="empty">Aucun pronostic pour l'instant.</td>
+                <td colspan="10" class="empty">Aucun pronostic pour l'instant.</td>
               </tr>
             }
           </tbody>

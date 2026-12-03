@@ -5,7 +5,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { map } from "rxjs";
 import { birthDateOf, validatePrediction } from "../core/prediction";
 import type { PredictionErrors, PredictionFormValue, PredictionInput } from "../core/prediction";
-import { BIRTH_MONTHS, EYE_COLORS, PREDICTION_LIMITS, SEXES } from "../prediction-content";
+import { BIRTH_MONTHS, EYE_COLORS, PREDICTION_LIMITS, SEXES, YES_NO } from "../prediction-content";
 import { PredictionsApi } from "../predictions-api";
 
 /** Onglet « Pronostics » : formulaire d'envoi d'un pronostic sur le bébé. */
@@ -22,6 +22,7 @@ export class PredictionForm {
   protected readonly limits = PREDICTION_LIMITS;
   protected readonly sexes = SEXES;
   protected readonly eyeColors = EYE_COLORS;
+  protected readonly yesNo = YES_NO;
 
   protected readonly form = new FormGroup({
     name: new FormControl("", { nonNullable: true }),
@@ -31,6 +32,7 @@ export class PredictionForm {
     heightCm: new FormControl<number | null>(null),
     weightKg: new FormControl<number | null>(null),
     eyeColor: new FormControl("", { nonNullable: true }),
+    moreHairThanDad: new FormControl("", { nonNullable: true }),
     firstName: new FormControl("", { nonNullable: true }),
   });
 

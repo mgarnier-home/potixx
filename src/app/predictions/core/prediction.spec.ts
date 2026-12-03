@@ -9,6 +9,7 @@ function valid(): PredictionFormValue {
     heightCm: 50,
     weightKg: 3.4,
     eyeColor: "blue",
+    moreHairThanDad: "yes",
     firstName: "Zoé",
   };
 }
@@ -30,10 +31,20 @@ describe("validatePrediction", () => {
       heightCm: null,
       weightKg: null,
       eyeColor: "",
+      moreHairThanDad: "",
       firstName: " ",
     });
     expect(Object.keys(errors).sort()).toEqual(
-      ["birthDate", "eyeColor", "firstName", "heightCm", "name", "sex", "weightKg"].sort(),
+      [
+        "birthDate",
+        "eyeColor",
+        "firstName",
+        "heightCm",
+        "moreHairThanDad",
+        "name",
+        "sex",
+        "weightKg",
+      ].sort(),
     );
     expect(errors.heightCm).toBe("Champ obligatoire.");
     expect(errors.name).toBe("Champ obligatoire.");
@@ -77,6 +88,11 @@ describe("validatePrediction", () => {
     for (const eyeColor of ["blue", "green", "brown", "grey", "hazel"]) {
       expect(errorsFor({ eyeColor })).toEqual({});
     }
+  });
+
+  it("n'accepte que oui ou non pour les cheveux", () => {
+    expect(errorsFor({ moreHairThanDad: "maybe" }).moreHairThanDad).toBeDefined();
+    expect(errorsFor({ moreHairThanDad: "no" })).toEqual({});
   });
 });
 

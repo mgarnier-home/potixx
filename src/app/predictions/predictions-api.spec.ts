@@ -12,6 +12,7 @@ const input: PredictionInput = {
   heightCm: 50,
   weightKg: 3.4,
   eyeColor: "blue",
+  moreHairThanDad: "yes",
   firstName: "Zoé",
 };
 

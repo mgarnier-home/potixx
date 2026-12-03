@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from "@angular/common/http";
 import { ChangeDetectionStrategy, Component, inject, signal } from "@angular/core";
-import type { EyeColor, Prediction, Sex } from "../core/prediction";
-import { EYE_COLORS, SEXES } from "../prediction-content";
+import type { EyeColor, Prediction, Sex, YesNo } from "../core/prediction";
+import { EYE_COLORS, SEXES, YES_NO } from "../prediction-content";
 import { PredictionsApi } from "../predictions-api";
 
 const SENT_AT = new Intl.DateTimeFormat("fr-FR", {
@@ -62,6 +62,11 @@ export class Admin {
 
   protected eyeLabel(value: EyeColor): string {
     return EYE_COLORS.find((c) => c.value === value)?.label ?? value;
+  }
+
+  /** « — » pour les pronostics envoyés avant l'ajout de la question. */
+  protected hairLabel(value: YesNo | ""): string {
+    return YES_NO.find((a) => a.value === value)?.label ?? "—";
   }
 
   /** AAAA-MM-JJ → JJ/MM (l'année est implicite), sans passer par `Date` (pas de fuseau). */

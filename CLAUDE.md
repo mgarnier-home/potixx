@@ -4,8 +4,8 @@ Site d'annonce de grossesse au thème pirate : le visiteur suit une carte au tr�
 énigmes (cadenas, mot de passe, mots croisés, mots mêlés) et découvre le trésor : « Notre famille
 s'agrandira en Avril 2027 » et une scène animée tirée au sort (le bébé qui sort du coffre, ou
 porté par une mouette). Un second onglet recueille les pronostics sur le bébé (sexe, date,
-taille, poids, yeux, prénom), consultables seulement sur `/admin`. Public familial, surtout sur
-téléphone.
+taille, poids, yeux, cheveux comparés à ceux du papa, prénom), consultables seulement sur
+`/admin`. Public familial, surtout sur téléphone.
 
 - Spec de la chasse : `docs/superpowers/specs/2026-09-26-potixx-chasse-au-tresor-design.md`
 - Spec des onglets, pronostics et backend (0.1.0) :
